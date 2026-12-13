@@ -2,9 +2,9 @@
 
 [English](README.en.md)
 
-WinCheck ist ein Kommandozeilenprogramm in C# für .NET 10. Es prüft den freien Speicherplatz und den Status ausgewählter Windows-Dienste. Die Ergebnisse erscheinen in der Konsole und in einem lokalen JSON-Bericht. Ein Exitcode macht das Ergebnis in Skripten auswertbar.
+Mit WinCheck kann ich unter Windows prüfen, wie viel Speicherplatz frei ist und welchen Status bestimmte Dienste haben. Ich sehe das Ergebnis direkt in der Konsole. Für Skripte gibt es einen Exitcode, und die Details stehen in einem lokalen JSON-Bericht.
 
-WinCheck liest den aktuellen Zustand des Rechners. Es startet keine Dienste, ändert keine Systemeinstellungen und führt keine Reparaturen aus.
+Das Tool liest nur den aktuellen Zustand aus. Es startet keine Dienste, ändert keine Einstellungen und führt keine Reparaturen aus. Geschrieben wird der JSON-Bericht.
 
 ## Demo ausprobieren
 
@@ -22,7 +22,7 @@ Mit den mitgelieferten Einstellungen meldet die Demo anhand fester Beispieldaten
 dotnet run --project src/WinCheck
 ```
 
-`settings.json` legt den Mindestfreiplatz und die zu prüfenden Dienstnamen fest. Standardmäßig sind EventLog und LanmanWorkstation enthalten. Mit `--config` oder `--output` lässt sich der jeweilige Pfad ändern. Ein gestoppter Dienst kann bei Bedarf automatisch starten. Fehlt ein Dienst oder ist sein Status nicht lesbar, meldet WinCheck einen Fehler.
+In `settings.json` lege ich fest, wie viel Platz mindestens frei sein soll und welche Dienste WinCheck prüft. In der Standardkonfiguration sind `EventLog` und `LanmanWorkstation` eingetragen. Mit `--config` kann ich eine andere Konfigurationsdatei angeben. Mit `--output` lege ich fest, wo der Bericht landet. Wenn ein Dienst fehlt oder WinCheck seinen Status nicht lesen kann, meldet das Tool einen Fehler.
 
 | Exitcode | Bedeutung |
 |---|---|
